@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<title>名刺スキャンPDF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>名刺スキャンPDF</h1>
+  <div class="counter"><span id="count">0</span> / 100 枚</div>
+</header>
+
+<main>
+  <!-- カメラ -->
+  <section class="viewfinder" id="viewfinder">
+    <video id="video" playsinline muted autoplay></video>
+    <div class="guide" id="guide" hidden></div>
+    <div class="flash" id="flash"></div>
+    <div class="cam-message" id="camMessage">
+      <p id="camMessageText">カメラを起動してください</p>
+      <button id="btnStartCam" class="btn primary">カメラ起動</button>
+    </div>
+  </section>
+
+  <!-- 操作 -->
+  <section class="controls">
+    <label class="btn side" title="写真ライブラリから追加">
+      <input type="file" id="filePick" accept="image/*" multiple hidden>
+      🖼<span>写真を選ぶ</span>
+    </label>
+    <button id="btnShutter" class="shutter" aria-label="撮影" disabled></button>
+    <button id="btnMakePdf" class="btn side primary" disabled>📄<span>PDF作成</span></button>
+  </section>
+  <div class="subcontrols">
+    <label class="link">
+      <input type="file" id="fileCapture" accept="image/*" capture="environment" hidden>
+      端末のカメラアプリで撮る
+    </label>
+    <button id="btnClear" class="link danger" disabled>全て削除</button>
+  </div>
+
+  <!-- 進捗・結果 -->
+  <section class="result" id="result" hidden>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+    <p id="resultText"></p>
+    <div class="result-actions" id="resultActions" hidden>
+      <a id="btnDownload" class="btn primary">ダウンロード</a>
+      <button id="btnShare" class="btn" hidden>共有</button>
+      <button id="btnOpen" class="btn">開く</button>
+    </div>
+  </section>
+
+  <!-- サムネイル -->
+  <section>
+    <ol class="thumbs" id="thumbs"></ol>
+    <p class="empty" id="empty">まだ写真がありません。シャッターを押して撮影してください。</p>
+  </section>
+
+  <!-- 設定 -->
+  <details class="panel" id="settingsPanel">
+    <summary>設定</summary>
+    <div class="settings">
+      <label>JPEG品質 <output id="qualityOut"></output>
+        <input type="range" id="quality" min="0.3" max="1" step="0.05">
+      </label>
+      <label>最大解像度（長辺）
+        <select id="maxEdge">
+          <option value="1200">1200px（軽量）</option>
+          <option value="1600">1600px</option>
+          <option value="2000">2000px（標準）</option>
+          <option value="2400">2400px</option>
+          <option value="3200">3200px（高精細）</option>
+        </select>
+      </label>
+      <label>ページサイズ
+        <select id="pageSize">
+          <option value="fit">写真に合わせる</option>
+          <option value="a4auto">A4（写真の向きに合わせる）</option>
+          <option value="a4p">A4縦</option>
+          <option value="a4l">A4横</option>
+        </select>
+      </label>
+      <label>余白
+        <select id="margin">
+          <option value="0">なし</option>
+          <option value="5">5mm</option>
+          <option value="10">10mm</option>
+          <option value="20">20mm</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="gray"> グレースケールにする</label>
+      <label>撮影ガイド枠
+        <select id="guideMode">
+          <option value="off">なし</option>
+          <option value="landscape">名刺（横）</option>
+          <option value="portrait">名刺（縦）</option>
+          <option value="a4">A4縦</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="crop"> ガイド枠の内側だけを保存する</label>
+      <label>ファイル名
+        <input type="text" id="fileName" placeholder="scan_日時">
+      </label>
+    </div>
+  </details>
+
+  <!-- ログ -->
+  <details class="panel">
+    <summary>ログ</summary>
+    <div class="log-actions">
+      <button id="btnCopyLog" class="btn small">ログをコピー</button>
+      <button id="btnClearLog" class="btn small">クリア</button>
+    </div>
+    <pre class="log" id="log"></pre>
+  </details>
+</main>
+
+<script src="pdf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
