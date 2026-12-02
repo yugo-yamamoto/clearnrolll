@@ -10,6 +10,38 @@ https://yugo-yamamoto.github.io/clearnrolll/
 
 <img src="qr.png" alt="アプリのQRコード" width="200">
 
+## 使い方
+
+### 1. アプリを開く
+
+![STEP1 アプリを開く](docs/img/step1.png)
+
+上のQRコードをスマホのカメラで読み取るか、URLを開きます。カメラの使用を確認されたら「許可」をタップしてください。
+
+### 2. 名刺を撮る
+
+![STEP2 名刺を撮る](docs/img/step2.png)
+
+画面の白い枠に名刺を合わせてシャッターをタップします。押すたびに1ページずつ追加されるので、続けて何枚でも（最大100枚）撮れます。撮影済みの写真は「写真を選ぶ」からまとめて追加できます。
+
+### 3. 並びを整える
+
+![STEP3 並びを整える](docs/img/step3.png)
+
+撮った写真は画面下に並びます。◀ ▶ で順番を入れ替え、⟳ で90°回転、✕ で削除できます。この並び順がそのままPDFのページ順になります。
+
+### 4. 必要なら設定を変える
+
+![STEP4 設定](docs/img/step4.png)
+
+画面下の「設定」で、JPEG品質（ファイルの軽さと画質）、解像度、ページサイズ、余白、白黒、ガイド枠の形を変えられます。設定は自動で保存されます。
+
+### 5. PDFにする
+
+![STEP5 PDFにする](docs/img/step5.png)
+
+「PDF作成」をタップすると、1枚＝1ページのPDFが1つできます。「ダウンロード」で保存、「共有」でLINEやメールに送信、「開く」でその場で確認できます。
+
 ## 機能
 
 - 最大100ページ
@@ -18,3 +50,11 @@ https://yugo-yamamoto.github.io/clearnrolll/
 - 撮影した写真はIndexedDBに保存（リロードしても消えない）
 
 アプリ内カメラは HTTPS が必要です（GitHub Pages で動作）。
+
+## 説明画像の作り直し
+
+説明画像は `docs/make_illustrations.py` でSVG（`docs/svg/`）を生成し、ヘッドレスChromeでPNG（`docs/img/`）に変換しています。
+
+```bash
+uv run docs/make_illustrations.py
+```
